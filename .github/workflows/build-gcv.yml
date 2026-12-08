@@ -1,27 +1,30 @@
 ---
 name: Build GCV databases
-# Plans LIS's GCV instances with populate-gcv from this repository, builds each
-# instance's Redis database with gcv-docker-compose's gcvctl in a job of its own, and
-# publishes the databases as a release here, with instance files that point at them.
-# The instances are whatever populate-gcv writes: one instances/<name>.env each.
+# Plans the sources of LIS's federated GCV with populate-gcv from this repository, builds
+# each source's Redis database with gcv-docker-compose's gcvctl in a job of its own, and
+# publishes the databases as a release here, with inventory entries that point at them.
+# The sources are populate-gcv's instances.yaml, less those it marks requireExisting:
+# they are served from an existing database and cannot be rebuilt from the Data Store.
 #
-# Deploying a release: in a gcv-docker-compose checkout of the same template, unpack
-# gcv-instances.tar.gz, then `./gcvctl proxy` once and `./gcvctl up <name>`; each
-# instance downloads its database from RDB_URL and checks it against RDB_SHA256.
+# Deploying a release: in a gcv-docker-compose checkout of the same template, merge
+# gcv-sources.yaml's entries into instances.yaml (it holds only populate-gcv's sources,
+# not the deployment's others), unpack gcv-sources.tar.gz for the load scripts, then
+# `./gcvctl up <source>`; each source downloads its database from redis.url and checks
+# it against redis.sha256. `./gcvctl portal config` refreshes the viewer's sources.
 
 on:  # yamllint disable-line rule:truthy
   workflow_dispatch:
     inputs:
       autocontent_ref:
         description: Branch, tag or SHA of LIS-autocontent to build with
-        default: extend-collections
+        default: main
         required: false
       template_ref:
         description: gcv-docker-compose ref to build with; gcv.yml's template if empty
         default: ''
         required: false
-      instances:
-        description: Instances to build, space-separated; all of gcv.yml's if empty
+      sources:
+        description: Sources to build, space-separated; all buildable ones if empty
         default: ''
         required: false
 
@@ -40,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      instances: ${{ steps.list.outputs.instances }}
+      sources: ${{ steps.list.outputs.sources }}
       template: ${{ steps.template.outputs.ref }}
     steps:
       - name: Check out datastore-metadata
@@ -52,7 +55,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: matthewwiese/LIS-autocontent
-          ref: ${{ inputs.autocontent_ref || 'extend-collections' }}
+          ref: ${{ inputs.autocontent_ref || 'main' }}
           path: lis-autocontent
 
       - uses: actions/setup-python@v5
@@ -64,12 +67,12 @@ jobs:
 
       # Offline: fails, listing every problem, if any member can't be loaded from
       # published files.
-      - name: Plan the instances
+      - name: Plan the sources
         env:
-          INSTANCES: ${{ inputs.instances }}
+          SOURCES: ${{ inputs.sources }}
         run: |
           args=()
-          for instance in $INSTANCES; do args+=(--instance "$instance"); done
+          for source in $SOURCES; do args+=(--source "$source"); done
           lis-autocontent populate-gcv \
             --from_github datastore-metadata \
             --out_dir gcv \
@@ -87,16 +90,21 @@ jobs:
           print(yaml.safe_load(open("lis-autocontent/src/lis_autocontent/gcv.yml"))["template"])')}
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
-      # An instance is an instances/<name>.env file.
-      - name: List the instances
+      # A source is an entry in instances.yaml; a snapshot source is not built.
+      - name: List the sources
         id: list
         run: |
-          instances=$(for f in gcv/instances/*.env; do basename "$f" .env; done |
-            jq -Rnc '[inputs]')
-          echo "instances=$instances" >> "$GITHUB_OUTPUT"
+          sources=$(python -c '
+          import json, yaml
+          entries = yaml.safe_load(open("gcv/instances.yaml"))["instances"]
+          built = [s for s, e in entries.items()
+                   if not (e.get("redis") or {}).get("requireExisting")]
+          print(json.dumps(built))')
+          echo "sources=$sources" >> "$GITHUB_OUTPUT"
+          [ "$sources" != "[]" ] || { echo "no buildable sources" >&2; exit 1; }
 
       # A tarball keeps execute bits, which artifacts drop.
-      - name: Pack the instances
+      - name: Pack the plan
         run: |
           git -C datastore-metadata rev-parse HEAD > gcv/DATASTORE_METADATA_COMMIT
           git -C lis-autocontent rev-parse HEAD > gcv/LIS_AUTOCONTENT_COMMIT
@@ -114,8 +122,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        instance: ${{ fromJSON(needs.plan.outputs.instances) }}
-    name: load ${{ matrix.instance }}
+        source: ${{ fromJSON(needs.plan.outputs.sources) }}
+    name: load ${{ matrix.source }}
+    env:
+      # The runner's Docker is rootful; compose.yml otherwise wants a rootless socket.
+      DOCKER_SOCKET: /var/run/docker.sock
     steps:
       - name: Check out gcv-docker-compose
         uses: actions/checkout@v4
@@ -124,44 +135,58 @@ jobs:
           ref: ${{ needs.plan.outputs.template }}
           path: template
 
+      # compose.shared.yml builds its search service from this submodule.
+      - name: Check out the microservices submodule
+        working-directory: template
+        run: git submodule update --init --depth 1 microservices
+
+      # gcvctl reads instances.yaml with Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install PyYAML
+        run: pip install PyYAML
+
       - uses: actions/download-artifact@v4
         with:
           name: gcv-tree
 
-      - name: Add the instance to the template
+      - name: Add the source to the template
         run: |
           tar -xzf gcv.tar.gz
-          cp -r gcv/instances gcv/data template/
+          cp gcv/instances.yaml template/instances.yaml
+          cp -r gcv/data template/
           # The shared proxy owns this network in a deployment.
           docker network create gcv
 
-      # redis_loader runs the instance's load script, Redis being empty, and saves the
+      # redis_loader runs the source's load script, Redis being empty, and saves the
       # database after each annotation; any failed load fails the job.
       - name: Load Redis
         working-directory: template
-        run: ./gcvctl load "${{ matrix.instance }}"
+        run: ./gcvctl load "${{ matrix.source }}"
 
       - name: Check the database
         working-directory: template
         run: |
-          instance="${{ matrix.instance }}"
-          keys=$(./gcvctl compose "$instance" exec -T redis redis-cli dbsize)
-          indexes=$(./gcvctl compose "$instance" exec -T redis redis-cli FT._LIST | paste -sd' ')
-          echo "$instance: $keys keys; indexes: $indexes" | tee -a "$GITHUB_STEP_SUMMARY"
+          source="${{ matrix.source }}"
+          keys=$(./gcvctl compose "$source" exec -T redis redis-cli dbsize)
+          indexes=$(./gcvctl compose "$source" exec -T redis redis-cli FT._LIST | paste -sd' ')
+          echo "$source: $keys keys; indexes: $indexes" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$keys" -gt 0 ]
-          ./gcvctl down "$instance"
+          ./gcvctl down "$source"
 
-      # Redis writes dump.rdb as its own user.
+      # Redis writes dump.rdb as its own user, directly in the source's data directory.
       - name: Collect the database
         run: |
-          sudo install -m 644 "template/data/${{ matrix.instance }}/redis/dump.rdb" \
-            "${{ matrix.instance }}.rdb"
-          ls -l "${{ matrix.instance }}.rdb"
+          sudo install -m 644 "template/data/${{ matrix.source }}/dump.rdb" \
+            "${{ matrix.source }}.rdb"
+          ls -l "${{ matrix.source }}.rdb"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rdb-${{ matrix.instance }}
-          path: ${{ matrix.instance }}.rdb
+          name: rdb-${{ matrix.source }}
+          path: ${{ matrix.source }}.rdb
           compression-level: 0  # RDB is already compressed
 
   release:
@@ -176,9 +201,17 @@ jobs:
           path: assets
           merge-multiple: true
 
-      # Each instance's .env gains its database's URL in this release and its digest,
-      # so gcvctl fetches and checks it on `up`.
-      - name: Point the instances at their databases
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install PyYAML
+        run: pip install PyYAML
+
+      # Each built source's entry gains its database's URL in this release and its
+      # digest, so gcvctl fetches and checks it on `up`. Snapshot sources keep
+      # requireExisting.
+      - name: Point the sources at their databases
         id: point
         run: |
           cd assets
@@ -187,15 +220,26 @@ jobs:
           tag="gcv-$(date -u +%Y%m%d-%H%M%S)-${metadata:0:7}"
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag"
           for rdb in *.rdb; do
-            instance=${rdb%.rdb}
-            {
-              echo "RDB_URL=$base/$rdb"
-              echo "RDB_SHA256=$(sha256sum "$rdb" | cut -d' ' -f1)"
-            } >> "gcv/instances/$instance.env"
-          done
-          # Only what gcvctl reads, so unpacking into a checkout replaces nothing of its own.
-          tar -czf gcv-instances.tar.gz -C gcv instances data
-          sha256sum gcv-instances.tar.gz *.rdb > SHA256SUMS
+            echo "${rdb%.rdb} $(sha256sum "$rdb" | cut -d' ' -f1)"
+          done > digests.txt
+          BASE="$base" python -c '
+          import os, yaml
+          path = "gcv/instances.yaml"
+          text = open(path).read()
+          header = "".join(l for l in text.splitlines(True) if l.startswith("#"))
+          document = yaml.safe_load(text)
+          base = os.environ["BASE"]
+          for line in open("digests.txt"):
+              source, digest = line.split()
+              redis = document["instances"][source].setdefault("redis", {})
+              redis.update(url=base + "/" + source + ".rdb", sha256=digest)
+          with open("gcv-sources.yaml", "w") as out:
+              out.write(header)
+              yaml.safe_dump(document, out, sort_keys=False, allow_unicode=True)'
+          # The load scripts, for a rebuild; no inventory, so unpacking into a checkout
+          # replaces nothing of its own.
+          tar -czf gcv-sources.tar.gz -C gcv data README.md
+          sha256sum gcv-sources.yaml gcv-sources.tar.gz *.rdb > SHA256SUMS
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       # Never --latest: releases/latest belongs to the catalog.
@@ -210,9 +254,10 @@ jobs:
           autocontent=$(cat gcv/LIS_AUTOCONTENT_COMMIT)
           repo_url="https://github.com/${GITHUB_REPOSITORY}"
           {
-            echo "Redis databases for LIS's GCV instances, built by gcvctl from populate-gcv's"
-            echo "load scripts. Unpack gcv-instances.tar.gz in a gcv-docker-compose \`$TEMPLATE\`"
-            echo "checkout, then \`./gcvctl proxy\` and \`./gcvctl up <instance>\`."
+            echo "Redis databases for sources of LIS's federated GCV, built by gcvctl from"
+            echo "populate-gcv's load scripts. In a gcv-docker-compose \`$TEMPLATE\` checkout,"
+            echo "merge \`gcv-sources.yaml\`'s entries into \`instances.yaml\` (it lists only"
+            echo "these sources), then \`./gcvctl up <source>\` and \`./gcvctl portal config\`."
             echo
             echo "| | |"
             echo "| --- | --- |"
@@ -221,13 +266,13 @@ jobs:
             echo "| gcv-docker-compose | \`$TEMPLATE\` |"
             echo "| built by | [run $GITHUB_RUN_ID]($repo_url/actions/runs/$GITHUB_RUN_ID) |"
             echo
-            echo "| Instance | Database |"
+            echo "| Source | Database |"
             echo "| --- | --- |"
             for rdb in *.rdb; do
               echo "| \`${rdb%.rdb}\` | $(stat -c%s "$rdb") bytes |"
             done
           } > notes.md
-          gh release create "$TAG" gcv-instances.tar.gz *.rdb SHA256SUMS \
+          gh release create "$TAG" gcv-sources.yaml gcv-sources.tar.gz *.rdb SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" \
             --title "GCV databases $(date -u +%Y-%m-%d) (datastore-metadata ${metadata:0:7})" \
             --notes-file notes.md \
