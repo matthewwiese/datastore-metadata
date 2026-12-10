@@ -1,35 +1,35 @@
 ---
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.featid_map.tsv.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.featid_map.tsv.gz
   description: Hash file of old/new gene IDs
   prior_names:
    - No prior file
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.cds.fna.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.cds.fna.gz
   description: cds sequences
   prior_names:
    - LupinusDigitatus.finalcds.fa.gz
   applications:
    - blast
    - mines
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.mrna.fna.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.mrna.fna.gz
   description: mRNA sequences
   prior_names:
    - LupinusDigitatus.finaltranscript.fa.gz
   applications:
    - mines
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.protein.faa.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.protein.faa.gz
   description: Protein sequences
   prior_names:
    - LupinusDigitatus.finalpep.fa.gz
   applications:
    - mines
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.gene_models_main.gff3.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.gene_models_main.gff3.gz
   description: Gene models - main
   prior_names:
    - LupinusDigitatus.final.cds.corrected.gff.gz
   applications:
    - mines
    - jbrowse index
-- name: lupdi.PI_660697.gnm2.ann1.HBTG.gene_models_main.bed.gz:
+- name: lupdi.PI_660697.gnm2.ann1.HBTG.gene_models_main.bed.gz
   description: BED-format file, derived from gene_models_main.gff3
   prior_names:
    - LupinusDigitatus.final.cds.corrected.gff.gz

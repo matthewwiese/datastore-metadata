@@ -1,9 +1,9 @@
 ---
-- name: lupco.98460.gnm2.1N71.seqid_map.tsv.gz:
+- name: lupco.98460.gnm2.1N71.seqid_map.tsv.gz
   description: Map (hash) file of old/new chromosome and scaffold IDs
   prior_names:
    - No prior file
-- name: lupco.98460.gnm2.1N71.genome_main.fna.gz:
+- name: lupco.98460.gnm2.1N71.genome_main.fna.gz
   description: Primary genome assembly
   prior_names:
    - LupinusCosentinii.genome.fa.gz
