@@ -16,6 +16,7 @@ e1697c30b101dc014d0d4cab4f02f162  ./arahy.HN51.gnm1.ann1.1QVJ.gene_models_main.g
 ad24db076b6a91c7197870becb2a1323  ./arahy.HN51.gnm1.ann1.1QVJ.gene_models_main.gff3.gz.tbi
 c4ac21b09be70e3c99e5f2f9c9a95c8f  ./arahy.HN51.gnm1.ann1.1QVJ.iprscan.gff3.gz
 d08515cd8dfbc254f1f57ac19938df80  ./arahy.HN51.gnm1.ann1.1QVJ.iprscan.gff3.gz.tbi
+543bb6a01bdaa2afd2eeefc6b737e066  ./arahy.HN51.gnm1.ann1.1QVJ.legume.fam3.VLMQ.gfa.tsv.gz
 2a8792ea648f1da60a024183b58a455c  ./arahy.HN51.gnm1.ann1.1QVJ.mrna.fna.gz
 2e1a364c2fac18fffdba007e8fa82ace  ./arahy.HN51.gnm1.ann1.1QVJ.mrna.fna.gz.fai
 9905a03385f6ab2f594bf2981b335b30  ./arahy.HN51.gnm1.ann1.1QVJ.mrna.fna.gz.gzi
@@ -28,4 +29,3 @@ f3a4a4b37615138cb96ef59e3c2dc80b  ./arahy.HN51.gnm1.ann1.1QVJ.protein.faa.gz.fai
 740f256d9c98d535077beaf30b32cd45  ./arahy.HN51.gnm1.ann1.1QVJ.protein_primary.faa.gz
 870fc684761de57f94b64c24639e4bcd  ./arahy.HN51.gnm1.ann1.1QVJ.protein_primary.faa.gz.fai
 7805857a0e736a7514f1e24060173df6  ./arahy.HN51.gnm1.ann1.1QVJ.protein_primary.faa.gz.gzi
-907254133cbfaf00201a8bfad8733d0c  ./arahy.HN51.gnm1.ann1.1QVJ.protein_primary.x.legume.fam3.VLMQ.gfa.tsv.gz

@@ -1,0 +1,12 @@
+---
+- name: latsa.LS007.gnm2.DQN8.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: latsa.LS007.gnm2.DQN8.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - GCA_963859935.3.modID.genome.fasta.gz
+  applications:
+   - blast
+   - mines

@@ -16,6 +16,7 @@ d682744433188ab398b45c55df8933c0  ./arahy.HN873.gnm1.ann1.30MD.cds_primary.fna.g
 fd7e650457e31fe444cd061ab5908efc  ./arahy.HN873.gnm1.ann1.30MD.gene_models_main.gff3.gz.tbi
 6783764e3c9cb54e5ec9a30e6d357147  ./arahy.HN873.gnm1.ann1.30MD.iprscan.gff3.gz
 a1b2053253b9769c3b09995b02e4e04a  ./arahy.HN873.gnm1.ann1.30MD.iprscan.gff3.gz.tbi
+bd648b27787db75fc343839661546003  ./arahy.HN873.gnm1.ann1.30MD.legume.fam3.VLMQ.gfa.tsv.gz
 c2533bd9685aa5bda0290fda89160ae0  ./arahy.HN873.gnm1.ann1.30MD.mrna.fna.gz
 2d25a93bdc18cc8d53727cb26b53be26  ./arahy.HN873.gnm1.ann1.30MD.mrna.fna.gz.fai
 04895e212f709f8d484fa1906b859965  ./arahy.HN873.gnm1.ann1.30MD.mrna.fna.gz.gzi
@@ -28,4 +29,3 @@ f4fdfc2f6943e0396ad2a2bfe795a984  ./arahy.HN873.gnm1.ann1.30MD.protein.faa.gz.fa
 bd8dfa4bd485a8a1fa8a00330f651059  ./arahy.HN873.gnm1.ann1.30MD.protein_primary.faa.gz
 47bd35adf06f7b285c55a87cad688be2  ./arahy.HN873.gnm1.ann1.30MD.protein_primary.faa.gz.fai
 c6780f0895dfbd3cef7cb4dbc7376fa4  ./arahy.HN873.gnm1.ann1.30MD.protein_primary.faa.gz.gzi
-aede6e54da855c9fd5fd74649f387b54  ./arahy.HN873.gnm1.ann1.30MD.protein_primary.x.legume.fam3.VLMQ.gfa.tsv.gz

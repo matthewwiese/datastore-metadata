@@ -1,0 +1,48 @@
+---
+identifier: LS007.gnm2.DQN8
+
+provenance: "The files in this directory originated from GenBank, for RefSeq genome sequence GCA_963859935.3 submitted by John Innes Centre in 2024. The GenBank source is considered the primary repository and authoritative; files here are held as part of the LegumeInfo and SoyBase projects, and are made available here for the purpose of reproducibility of analyses at these sites (e.g. gene family alignments and phylogenies, genome browsers, etc.) and for further use by researchers, as that research extends other analyses at the LegumeInfo and SoyBase projects. If you are conducting research on large-scale data sets for this species, please consider retrieving the data from the primary repositories. If you use the data in the present directory, please respect any usage restrictions in the present and original repositories, and cite the data appropriately."
+
+source: "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_963859935.3/"
+
+synopsis: "Lathyrus sativus accession LS007, genome assembly v2"
+
+scientific_name: Lathyrus sativus
+
+taxid: 3860
+
+scientific_name_abbrev: latsa
+
+genotype:
+  - LS007
+
+chromosome_prefix: Chr
+
+supercontig_prefix: scaffold
+
+description: "This genome assembly was produced by John Innes Centre. It corresponds with GenBank assembly GCA_963859935.3. The sequence was generated with PacBio, Illumina and assembled with Hifiasm, Jiucer and 3D-DNA methods"
+
+genbank_accession: GCA_963859935.3
+
+original_file_creation_date: "2024-02-09"
+
+local_file_creation_date: "2026-08-12"
+
+dataset_release_date: "2026-08-14"
+
+publication_doi: 10.1038/s41597-024-03868-y
+
+publication_title: "A chromosome-scale reference genome of grasspea (Lathyrus sativus)."
+
+contributors: Marielle Vigouroux, Petr Novák, Ludmila Cristina Oliveira, Carmen Santos, Jitender Cheema, Roland H. M. Wouters, Pirita Paajanen, Martin Vickers, Andrea Koblížková, Maria Carlota Vaz Patto, Jiří Macas, Burkhard Steuernagel, Cathie Martin & Peter M. F. Emmrich
+
+citation: "Marielle Vigouroux, Petr Novák, Ludmila Cristina Oliveira, Carmen Santos, Jitender Cheema, Roland H. M. Wouters, Pirita Paajanen, Martin Vickers, Andrea Koblížková, Maria Carlota Vaz Patto, Jiří Macas, Burkhard Steuernagel, Cathie Martin & Peter M. F. Emmrich, A chromosome-scale reference genome of grasspea (Lathyrus sativus). Sci Data. 2024 Sep 27;11(1):1035. doi: 10.1038/s41597-024-03868-y. PMID: 39333203  PMCID: PMC11437036."
+
+data_curators: Wei Huang, Steven Cannon
+
+public_access_level: public
+
+license: open
+
+keywords: Grasspea, Lathyrus sativus
+

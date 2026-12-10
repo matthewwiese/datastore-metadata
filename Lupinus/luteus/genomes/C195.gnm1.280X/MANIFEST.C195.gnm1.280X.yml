@@ -1,0 +1,12 @@
+---
+- name: luplu.C195.gnm1.280X.seqid_map.tsv.gz:
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: luplu.C195.gnm1.280X.genome_main.fna.gz:
+  description: Primary genome assembly
+  prior_names:
+   - GCA_964019355.1.modID.genome.fasta.gz
+  applications:
+   - blast
+   - mines

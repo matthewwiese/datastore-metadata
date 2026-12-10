@@ -1,0 +1,29 @@
+identifier: Tifrunner.gnm2.mrk.Misc_SSR_Remapped_2026
+
+synopsis: "A collection of SSR markers from various sources remapped to Tifrunner.gnm2."
+
+scientific_name: Arachis hypogaea
+
+taxid: 3818
+
+scientific_name_abbrev: arahy
+
+genotype:
+ - Tifrunner
+
+genotyping_platform: Various
+
+genotyping_method: Various
+
+description: "21,069 SSR markers were collected from various sources including many already in data housed at PeanutBase. 18,158 marker records were suitable for e-PCR using the exonerate package(Slater, G. S., & Birney, E., 2005) which searched the Tifrunner gnm2 reference genome with forward and reverse primers without mismatch. 10,834 markers with one or two paired-primer products were retained, producing 14,348 hits: 7,320 single-location and 3,514 two-location markers. Other markers were excluded because they had no paired product or more than two locations; single-primer matches were not counted. These hits were used to generate a GFF3 with extra information on primer sequences and per-marker location counts. Twenty-eight marker IDs had conflicting primer pairs; their hits remain, but sequences are blank and candidates flagged as ambiguous. Coordinates refer to arahy.Tifrunner.gnm2.J5K5.genome_main.fna assembly."
+
+contributors: Sudhansu Dash
+
+data_curators: Sudhansu Dash
+
+public_access_level: public
+
+license: Open
+
+keywords: Arachis hypogaea, peanut, markers, SSR, mapping
+

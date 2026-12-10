@@ -13,6 +13,7 @@ d370c4ba20524f20c61907e52a0bc911  ./vigra.C95.gnm1.ann1.38D4.gene_models_main.be
 b658de2fa21fa327b1ac362f0f06e47d  ./vigra.C95.gnm1.ann1.38D4.gene_models_main.gff3.gz.tbi
 29b5cf708f5491b658f7c5a3426b96e3  ./vigra.C95.gnm1.ann1.38D4.iprscan.gff3.gz
 b2da67c89aa94a64cbad03d6fea14661  ./vigra.C95.gnm1.ann1.38D4.iprscan.gff3.gz.tbi
+2d098d9039382b2424b530eea6356c2d  ./vigra.C95.gnm1.ann1.38D4.legume.fam3.VLMQ.gfa.tsv.gz
 bdad07c7f231be9a7e1704f546976ac4  ./vigra.C95.gnm1.ann1.38D4.mrna.fna.gz
 24cd949624f2ae37f9f75a10b21656f7  ./vigra.C95.gnm1.ann1.38D4.mrna.fna.gz.fai
 a2430e58ece76ada1f869a6d3d7765f0  ./vigra.C95.gnm1.ann1.38D4.mrna.fna.gz.gzi
@@ -22,4 +23,3 @@ cc1749eb13b25a0b40be57340b7bd69c  ./vigra.C95.gnm1.ann1.38D4.mrna_primary.fna.gz
 a4f9ecab8b3e7ae76fd1d277cc54b11e  ./vigra.C95.gnm1.ann1.38D4.protein.faa.gz
 c936ba88278a13b7046315572f8b202d  ./vigra.C95.gnm1.ann1.38D4.protein.faa.gz.fai
 6498c691d700e0041b7190352edebed8  ./vigra.C95.gnm1.ann1.38D4.protein.faa.gz.gzi
-f2d78d4bfa481e28f14c73a156f5c9c3  ./vigra.C95.gnm1.ann1.38D4.protein.x.legume.fam3.VLMQ.gfa.tsv.gz

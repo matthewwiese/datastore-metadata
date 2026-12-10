@@ -1,0 +1,12 @@
+---
+- name: cajca.ICPL87119.gnm3.M6J1.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: cajca.ICPL87119.gnm3.M6J1.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - GCF_000230855.2.modID.genome.fasta.gz
+  applications:
+   - blast
+   - mines

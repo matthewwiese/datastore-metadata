@@ -1,0 +1,45 @@
+---
+- name: araip.K30076.gnm3.ann1.ZVKP.featid_map.tsv.gz
+  description: Hash file of old/new gene IDs
+  prior_names:
+   - No prior file
+- name: araip.K30076.gnm3.ann1.ZVKP.cds.fna.gz
+  description: cds sequences
+  prior_names:
+   - Bian_Zhang_2026.K30076.CDS.fna.gz
+  applications:
+   - blast
+   - mines
+- name: araip.K30076.gnm3.ann1.ZVKP.cds_primary.fna.gz
+  description: cds sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.K30076.CDS_primary.fna.gz
+- name: araip.K30076.gnm3.ann1.ZVKP.mrna.fna.gz
+  description: mRNA sequences
+  prior_names:
+   - Bian_Zhang_2026.K30076.transcript.fna.gz
+- name: araip.K30076.gnm3.ann1.ZVKP.mrna_primary.fna.gz
+  description: mRNA sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.K30076.transcript_primary.fna.gz
+- name: araip.K30076.gnm3.ann1.ZVKP.protein.faa.gz
+  description: Protein sequences
+  prior_names:
+   - Bian_Zhang_2026.K30076.protein.faa.gz
+  applications:
+   - mines
+- name: araip.K30076.gnm3.ann1.ZVKP.protein_primary.faa.gz
+  description: Protein sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.K30076.protein_primary.faa.gz
+- name: araip.K30076.gnm3.ann1.ZVKP.gene_models_main.gff3.gz
+  description: Gene models - main
+  prior_names:
+   - Bian_Zhang_2026.K30076.gff3.gz
+  applications:
+   - mines
+   - jbrowse-index
+- name: araip.K30076.gnm3.ann1.ZVKP.gene_models_main.bed.gz
+  description: BED-format file, derived from gene_models_main.gff3
+  prior_names:
+   - Bian_Zhang_2026.K30076.gff3.gz

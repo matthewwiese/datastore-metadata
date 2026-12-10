@@ -4,7 +4,7 @@ e3153e088afa83dbb902adbe5f41318a  ./BUSCO/araca.K10017.gnm1.ann1.5HQH.busco.faba
 df6cf987ba2825e9fd02789a6ca8680f  ./BUSCO/araca.K10017.gnm1.ann1.5HQH.busco.fabales_odb10.short_summary.txt
 65d97695d7d0c59c8c99499dc99b0d46  ./CHANGES.K10017.gnm1.ann1.5HQH.txt
 284e641e2dd85636c0448c9ca6fba4a4  ./MANIFEST.K10017.gnm1.ann1.5HQH.yml
-2489e55b394d82f665ee9be9cb0ef5cc  ./README.K10017.gnm1.ann1.5HQH.yml
+27838d0093437d85bfdd9d0c9a952c8c  ./README.K10017.gnm1.ann1.5HQH.yml
 24ff593310b5eb7468a25f19bae5c4e1  ./araca.K10017.gnm1.ann1.5HQH.cds.fna.gz
 3dc2a9135a26e85d538730df195168b2  ./araca.K10017.gnm1.ann1.5HQH.cds.fna.gz.fai
 ff389bc1649136d723a3e1af7b1ce572  ./araca.K10017.gnm1.ann1.5HQH.cds.fna.gz.gzi
@@ -17,7 +17,7 @@ d120f8f1140a43298d2f5c2062c5bc70  ./araca.K10017.gnm1.ann1.5HQH.cds_primary.fna.
 6aaca6cff64d628bd01347540d916508  ./araca.K10017.gnm1.ann1.5HQH.iprscan.gff3.gz
 f3b4df4bc4168fa3474aa2cf8efcde62  ./araca.K10017.gnm1.ann1.5HQH.iprscan.gff3.gz.tbi
 8553de06c768145672a13e17633f0e41  ./araca.K10017.gnm1.ann1.5HQH.legfed_v1_0.M65K.gfa.tsv.gz
-ce26f9d3b7368d4273269536ecb623ce  ./araca.K10017.gnm1.ann1.5HQH.legume.fam3.VLMQ.gfa.tsv.gz
+ef4654c8f0be35d1a95ae97e76ce7b34  ./araca.K10017.gnm1.ann1.5HQH.legume.fam3.VLMQ.gfa.tsv.gz
 63d2035ed5e9c20b76fdb48e3a73e9b0  ./araca.K10017.gnm1.ann1.5HQH.mrna.fna.gz
 5aa300d0986bb341f970776a4f8d572a  ./araca.K10017.gnm1.ann1.5HQH.mrna.fna.gz.fai
 823af26ac1fadad88a9e0b34a630abc7  ./araca.K10017.gnm1.ann1.5HQH.mrna.fna.gz.gzi
@@ -30,4 +30,3 @@ d58b2b441deb69692f123286699c6974  ./araca.K10017.gnm1.ann1.5HQH.protein.faa.gz
 aaa0f8d3c222e2bb0ac0320e0d45e318  ./araca.K10017.gnm1.ann1.5HQH.protein_primary.faa.gz
 a51ebef3a721c6b975dbff1f880b9c1d  ./araca.K10017.gnm1.ann1.5HQH.protein_primary.faa.gz.fai
 c8c3b989d41b8046e0223eec8b7bc5aa  ./araca.K10017.gnm1.ann1.5HQH.protein_primary.faa.gz.gzi
-3a3de3d86bfebe9bf7cbd189e67b1cf2  ./usage_policy.txt

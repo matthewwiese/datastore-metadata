@@ -1,0 +1,12 @@
+---
+- name: lupmu.Inti.gnm1.4L6N.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: lupmu.Inti.gnm1.4L6N.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - PO2632_Lupinus_mutabilis.Unmasked.mod.fasta.gz
+  applications:
+   - blast
+   - mines

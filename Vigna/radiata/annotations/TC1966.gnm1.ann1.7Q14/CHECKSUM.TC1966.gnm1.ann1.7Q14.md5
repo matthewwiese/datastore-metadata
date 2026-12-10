@@ -13,6 +13,7 @@ b131538c2ddb5268ef77af830f36716e  ./vigra.TC1966.gnm1.ann1.7Q14.gene_models_main
 a96724a6681458ace8ee49503d91fc79  ./vigra.TC1966.gnm1.ann1.7Q14.gene_models_main.gff3.gz.tbi
 bbee19d57b16ae9c6bc32936a831234f  ./vigra.TC1966.gnm1.ann1.7Q14.iprscan.gff3.gz
 aa891f4e6629ff76c57cb6723ef90531  ./vigra.TC1966.gnm1.ann1.7Q14.iprscan.gff3.gz.tbi
+9003b8096a29ca6f63e169999a4ded0c  ./vigra.TC1966.gnm1.ann1.7Q14.legume.fam3.VLMQ.gfa.tsv.gz
 639a80896bd0e2b94631393a7a9eb5e7  ./vigra.TC1966.gnm1.ann1.7Q14.mrna.fna.gz
 c54c68aa9bf020231af30cae0273708a  ./vigra.TC1966.gnm1.ann1.7Q14.mrna.fna.gz.fai
 f2c0bb878790c99d9f6e3fe344ff30cd  ./vigra.TC1966.gnm1.ann1.7Q14.mrna.fna.gz.gzi
@@ -22,4 +23,3 @@ f2c0bb878790c99d9f6e3fe344ff30cd  ./vigra.TC1966.gnm1.ann1.7Q14.mrna.fna.gz.gzi
 b07cfd7b1882426922fa4059b87d05af  ./vigra.TC1966.gnm1.ann1.7Q14.protein.faa.gz
 b718d36908f65837495eb7de3d9cce81  ./vigra.TC1966.gnm1.ann1.7Q14.protein.faa.gz.fai
 e36743b9ed28c5566865d546562fdf8e  ./vigra.TC1966.gnm1.ann1.7Q14.protein.faa.gz.gzi
-3058c1ce926d95c52189d663927da1d5  ./vigra.TC1966.gnm1.ann1.7Q14.protein.x.legume.fam3.VLMQ.gfa.tsv.gz

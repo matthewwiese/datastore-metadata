@@ -1,3 +1,6 @@
+9a780638b428dc80045abed1822945e0  ./BUSCO/vigra.W655.gnm1.ann1.LHTT.busco.fabales_odb10.full_table.tsv.gz
+ddbe7c28dbb348f5af876e1e6de28a74  ./BUSCO/vigra.W655.gnm1.ann1.LHTT.busco.fabales_odb10.short_summary.json
+1112a09c9a3f9b8e4004a8cff35fac74  ./BUSCO/vigra.W655.gnm1.ann1.LHTT.busco.fabales_odb10.short_summary.txt
 7ee81d03a95564432b28941472b65dc8  ./CHANGES.W655.gnm1.ann1.LHTT.txt
 55b8df960b5beeb5eee7f5ae4cbdbe28  ./MANIFEST.W655.gnm1.ann1.LHTT.yml
 5776b9a003da5bb1e15e9d71603322dd  ./README.W655.gnm1.ann1.LHTT.yml
@@ -6,8 +9,11 @@
 1dec789d57ff8dbe835ef922a787375d  ./vigra.W655.gnm1.ann1.LHTT.cds.fna.gz.gzi
 35d42df10e6bf3757d738d70594b81a2  ./vigra.W655.gnm1.ann1.LHTT.featid_map.tsv.gz
 e4dea2f5ab1943f8bb374fbdadb39c05  ./vigra.W655.gnm1.ann1.LHTT.gene_models_main.bed.gz
-e14a45bb7fbff260ebbcc51f49095a97  ./vigra.W655.gnm1.ann1.LHTT.gene_models_main.gff3.gz
-91755bf2f3c5879943b18455fb85dacd  ./vigra.W655.gnm1.ann1.LHTT.gene_models_main.gff3.gz.tbi
+6d55b4735a6dcc4649d8ee43a75352bd  ./vigra.W655.gnm1.ann1.LHTT.gene_models_main.gff3.gz
+e2c019d7c34ac7a057dfd44f48d4a9a8  ./vigra.W655.gnm1.ann1.LHTT.gene_models_main.gff3.gz.tbi
+27d8326d9e345fc5a3f33110cdc9af31  ./vigra.W655.gnm1.ann1.LHTT.iprscan.gff3.gz
+a9556b104dbd394d5e03c76e8aeea636  ./vigra.W655.gnm1.ann1.LHTT.iprscan.gff3.gz.tbi
+e6f2c9d49486669bc9db228de0921dad  ./vigra.W655.gnm1.ann1.LHTT.legume.fam3.VLMQ.gfa.tsv.gz
 2959d19d05b7391814147f58f0dacee9  ./vigra.W655.gnm1.ann1.LHTT.mrna.fna.gz
 2faf31e739895a104efa7844891918c7  ./vigra.W655.gnm1.ann1.LHTT.mrna.fna.gz.fai
 56bead2b0890f21ec4e25854ff60afe3  ./vigra.W655.gnm1.ann1.LHTT.mrna.fna.gz.gzi
