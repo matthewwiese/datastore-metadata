@@ -1,0 +1,45 @@
+---
+- name: arahy.HN51.gnm1.ann1.1QVJ.featid_map.tsv.gz
+  description: Hash file of old/new gene IDs
+  prior_names:
+   - No prior file
+- name: arahy.HN51.gnm1.ann1.1QVJ.cds.fna.gz
+  description: cds sequences
+  prior_names:
+   - Bian_Zhang_2026.HN51.CDS.fna.gz
+  applications:
+   - blast
+   - mines
+- name: arahy.HN51.gnm1.ann1.1QVJ.cds_primary.fna.gz
+  description: cds sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.HN51.CDS_primary.fna.gz
+- name: arahy.HN51.gnm1.ann1.1QVJ.mrna.fna.gz
+  description: mRNA sequences
+  prior_names:
+   - Bian_Zhang_2026.HN51.transcript.fna.gz
+- name: arahy.HN51.gnm1.ann1.1QVJ.mrna_primary.fna.gz
+  description: mRNA sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.HN51.transcript_primary.fna.gz
+- name: arahy.HN51.gnm1.ann1.1QVJ.protein.faa.gz
+  description: Protein sequences
+  prior_names:
+   - Bian_Zhang_2026.HN51.protein.faa.gz
+  applications:
+   - mines
+- name: arahy.HN51.gnm1.ann1.1QVJ.protein_primary.faa.gz
+  description: Protein sequences - longest variant for each gene
+  prior_names:
+   - Bian_Zhang_2026.HN51.protein_primary.faa.gz
+- name: arahy.HN51.gnm1.ann1.1QVJ.gene_models_main.gff3.gz
+  description: Gene models - main
+  prior_names:
+   - Bian_Zhang_2026.HN51.gff3.gz
+  applications:
+   - mines
+   - jbrowse-index
+- name: arahy.HN51.gnm1.ann1.1QVJ.gene_models_main.bed.gz
+  description: BED-format file, derived from gene_models_main.gff3
+  prior_names:
+   - Bian_Zhang_2026.HN51.gff3.gz

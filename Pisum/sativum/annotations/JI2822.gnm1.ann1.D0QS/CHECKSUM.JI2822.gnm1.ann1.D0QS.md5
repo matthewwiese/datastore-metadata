@@ -1,5 +1,5 @@
 c5e335df3591c651374f443faf4b341c  ./CHANGES.JI2822.gnm1.ann1.D0QS.txt
-82c58e1982bd59ee5892e3e831571408  ./MANIFEST.JI2822.gnm1.ann1.D0QS.yml
+a7acfd17255731e2b9942cb44aa28a31  ./MANIFEST.JI2822.gnm1.ann1.D0QS.yml
 ccd9fae23bbfa0f327bcf28ebc02cc43  ./README.JI2822.gnm1.ann1.D0QS.yml
 7a76cec25d09b25d62cd1c33c5b7ddee  ./pissa.JI2822.gnm1.ann1.D0QS.cds.fna.gz
 52e08eb9a60a090dd1480424ee98a904  ./pissa.JI2822.gnm1.ann1.D0QS.cds.fna.gz.fai
@@ -11,6 +11,7 @@ eb4ca832dc55d2bb3a5f2d6a3ba484ee  ./pissa.JI2822.gnm1.ann1.D0QS.cds_primary.fna.
 16dece7cc25130ac64b1e444938add08  ./pissa.JI2822.gnm1.ann1.D0QS.gene_models_main.bed.gz
 1fa809573d586fcb1b2628ab905192ac  ./pissa.JI2822.gnm1.ann1.D0QS.gene_models_main.gff3.gz
 a548b2991564ad7f6ed7cd754757abe6  ./pissa.JI2822.gnm1.ann1.D0QS.gene_models_main.gff3.gz.csi
+c53720bb857e5aad66a6cc2bed989c96  ./pissa.JI2822.gnm1.ann1.D0QS.legume.fam3.VLMQ.gfa.tsv.gz
 be73cb42b38ab7ef327ef7f901a869b1  ./pissa.JI2822.gnm1.ann1.D0QS.mrna.fna.gz
 03258fcbacfc38771813d2889e166564  ./pissa.JI2822.gnm1.ann1.D0QS.mrna.fna.gz.fai
 14b08393afd6060be1a50996eb433822  ./pissa.JI2822.gnm1.ann1.D0QS.mrna.fna.gz.gzi

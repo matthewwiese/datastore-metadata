@@ -13,6 +13,7 @@ f30da0ad4d79581f183146659569ea85  ./vigra.F487.gnm1.ann1.SPHZ.featid_map.tsv.gz
 d1b38d383e7d0a542b041fa28df6acb5  ./vigra.F487.gnm1.ann1.SPHZ.gene_models_main.gff3.gz.tbi
 8a7f3c80134025b328b371d7a1db8881  ./vigra.F487.gnm1.ann1.SPHZ.iprscan.gff3.gz
 8277d38fb5fb6c0932c6727468ec14cd  ./vigra.F487.gnm1.ann1.SPHZ.iprscan.gff3.gz.tbi
+21e7c98f55ffd6cc22dd8fcd8ec9a3a6  ./vigra.F487.gnm1.ann1.SPHZ.legume.fam3.VLMQ.gfa.tsv.gz
 75f3eea0290f83d86ce1914be733e833  ./vigra.F487.gnm1.ann1.SPHZ.mrna.fna.gz
 dd598550c54b59c8e401b860edbe02f0  ./vigra.F487.gnm1.ann1.SPHZ.mrna.fna.gz.fai
 42fc05a30123e8f3a552d52904776001  ./vigra.F487.gnm1.ann1.SPHZ.mrna.fna.gz.gzi
@@ -22,4 +23,3 @@ f870db542cc15387b512e079b0e70b41  ./vigra.F487.gnm1.ann1.SPHZ.mrna_primary.fna.g
 fe6f94ec9f5c2dc2bc5c5da84c1a6143  ./vigra.F487.gnm1.ann1.SPHZ.protein.faa.gz
 29fc77f114554b46d3107450b62d15c5  ./vigra.F487.gnm1.ann1.SPHZ.protein.faa.gz.fai
 e9add2001a739966977b28e958545bd3  ./vigra.F487.gnm1.ann1.SPHZ.protein.faa.gz.gzi
-d155fea43f08d8a8e792ff1a2176857c  ./vigra.F487.gnm1.ann1.SPHZ.protein.x.legume.fam3.VLMQ.gfa.tsv.gz

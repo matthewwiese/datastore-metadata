@@ -1,0 +1,12 @@
+---
+- name: lupdi.PI_660697.gnm2.RLVP.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: lupdi.PI_660697.gnm2.RLVP.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - LupinusDigitatus.genome.fa.gz
+  applications:
+   - blast
+   - mines

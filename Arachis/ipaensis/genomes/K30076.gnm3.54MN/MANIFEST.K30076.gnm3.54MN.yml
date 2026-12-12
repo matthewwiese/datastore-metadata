@@ -1,0 +1,12 @@
+---
+- name: araip.K30076.gnm3.54MN.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: araip.K30076.gnm3.54MN.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - Bian_Zhang_2026.K30076.genome.fna.gz
+  applications:
+   - blast
+   - mines

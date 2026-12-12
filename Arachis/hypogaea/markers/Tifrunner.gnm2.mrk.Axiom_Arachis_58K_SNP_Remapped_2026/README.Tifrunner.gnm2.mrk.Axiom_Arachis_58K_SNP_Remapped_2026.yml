@@ -1,0 +1,34 @@
+identifier: Tifrunner.gnm2.mrk.Axiom_Arachis_58K_SNP_Remapped_2026
+
+synopsis: "Axiom_Arachis 58K SNP array probe sequences remapped to Tifrunner.gnm2."
+
+scientific_name: Arachis hypogaea
+
+taxid: 3818
+
+scientific_name_abbrev: arahy
+
+genotype:
+ - Tifrunner
+
+genotyping_platform: Axiom_Arachis 58K SNP array
+
+genotyping_method: "Both alleles encoded in each SNP probe sequence were searched against the Tifrunner gnm2 reference using BLASTN."
+
+description: "Sequences from 58,233 unique SNP markers were aligned to arahy.Tifrunner.gnm2.J5K5.genome_main.fna considering both bracketed alleles . The exact-match set required a full-length, ungapped, 100%-identity probe alignment: 34,511 markers had one exact locus, 17,057 had multiple exact loci, and 6,665 had no exact locus, for 71,478 exact loci total. The GFF3 contains one parent feature spanning each complete probe and a child feature at the mapped SNP base. Original chromosome and position columns describe source/ancestral assemblies and are retained as source metadata. Mapping  coordinates are on Tifrunner.gnm2 and unique or multi-location matches including number of matching locations are indicated as attributes."
+
+publication_doi: 10.1038/srep40577
+
+publication_title: "Development and Evaluation of a High Density Genotyping ‘Axiom_Arachis’ Array with 58 K SNPs for Accelerating Genetics and Breeding in Groundnut"
+
+citation: "Manish K. Pandey, Gaurav Agarwal, Sandip M. Kale, Josh Clevenger, Spurthi N. Nayak, Manda Sriswathi, Annapurna Chitikineni, Carolina Chavarro, Xiaoping Chen, Hari D. Upadhyaya, Manish K. Vishwakarma, Soraya Leal-Bertioli, Xuanqiang Liang, David J. Bertioli, Baozhu Guo, Scott A. Jackson, Peggy Ozias-Akins, Rajeev K. Varshney"
+
+contributors: Sudhansu Dash
+
+data_curators: Sudhansu Dash
+
+public_access_level: public
+
+license: Open
+
+keywords: Arachis hypogaea, peanut, Axiom_Arachis, Axiom_Arachis 58K SNP array, SNP markers, Tifrunner.gnm2

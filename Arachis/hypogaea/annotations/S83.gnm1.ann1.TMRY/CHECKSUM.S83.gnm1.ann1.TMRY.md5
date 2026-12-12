@@ -16,6 +16,7 @@ c4c62967271b0cb834db83dc95a34ef1  ./arahy.S83.gnm1.ann1.TMRY.gene_models_main.gf
 014190f4fd97ce42381d1298f49d5c08  ./arahy.S83.gnm1.ann1.TMRY.gene_models_main.gff3.gz.tbi
 9fcac3f044dbaaf76b51be22ab26800f  ./arahy.S83.gnm1.ann1.TMRY.iprscan.gff3.gz
 f51dadb7db2a4e58f5d0b29b1c132cd4  ./arahy.S83.gnm1.ann1.TMRY.iprscan.gff3.gz.tbi
+d05946cf6003822ce2cddd9828b4c2a6  ./arahy.S83.gnm1.ann1.TMRY.legume.fam3.VLMQ.gfa.tsv.gz
 ee7df9c87f6d985848dd31ecb44f5f2d  ./arahy.S83.gnm1.ann1.TMRY.mrna.fna.gz
 6f1802c101d82a324bb70f746f4558ea  ./arahy.S83.gnm1.ann1.TMRY.mrna.fna.gz.fai
 50cececbe0046396d43493dfe042b9b1  ./arahy.S83.gnm1.ann1.TMRY.mrna.fna.gz.gzi
@@ -28,4 +29,3 @@ bb9814a218d07e4a7a76d4438cd4062a  ./arahy.S83.gnm1.ann1.TMRY.protein.faa.gz.fai
 a46c07f7b6c2b4cd73564a3f789bd2d2  ./arahy.S83.gnm1.ann1.TMRY.protein_primary.faa.gz
 1e42272f5a8684ec83a2b6be512a9665  ./arahy.S83.gnm1.ann1.TMRY.protein_primary.faa.gz.fai
 234e06b355e91bf36c82e0d5452d510f  ./arahy.S83.gnm1.ann1.TMRY.protein_primary.faa.gz.gzi
-e354256a9a19833b104c6b5f8f5b859e  ./arahy.S83.gnm1.ann1.TMRY.protein_primary.x.legume.fam3.VLMQ.gfa.tsv.gz

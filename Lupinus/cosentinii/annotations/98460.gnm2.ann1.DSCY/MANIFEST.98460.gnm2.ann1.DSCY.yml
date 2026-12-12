@@ -1,0 +1,35 @@
+---
+- name: lupco.98460.gnm2.ann1.DSCY.featid_map.tsv.gz
+  description: Hash file of old/new gene IDs
+  prior_names:
+   - No prior file
+- name: lupco.98460.gnm2.ann1.DSCY.cds.fna.gz
+  description: cds sequences
+  prior_names:
+   - LupinusCosentinii.finalcds.fa.gz
+  applications:
+   - blast
+   - mines
+- name: lupco.98460.gnm2.ann1.DSCY.mrna.fna.gz
+  description: mRNA sequences
+  prior_names:
+   - LupinusCosentinii.finaltranscript.fa.gz
+  applications:
+   - mines
+- name: lupco.98460.gnm2.ann1.DSCY.protein.faa.gz
+  description: Protein sequences
+  prior_names:
+   - LupinusCosentinii.finalpep.fa.gz
+  applications:
+   - mines
+- name: lupco.98460.gnm2.ann1.DSCY.gene_models_main.gff3.gz
+  description: Gene models - main
+  prior_names:
+   - LupinusCosentinii.final.cds.corrected.gff.gz
+  applications:
+   - mines
+   - jbrowse index
+- name: lupco.98460.gnm2.ann1.DSCY.gene_models_main.bed.gz
+  description: BED-format file, derived from gene_models_main.gff3
+  prior_names:
+   - LupinusCosentinii.final.cds.corrected.gff.gz

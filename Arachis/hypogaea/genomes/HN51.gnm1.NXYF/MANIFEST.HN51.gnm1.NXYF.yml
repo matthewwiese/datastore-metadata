@@ -1,0 +1,12 @@
+---
+- name: arahy.HN51.gnm1.NXYF.seqid_map.tsv.gz
+  description: Map (hash) file of old/new chromosome and scaffold IDs
+  prior_names:
+   - No prior file
+- name: arahy.HN51.gnm1.NXYF.genome_main.fna.gz
+  description: Primary genome assembly
+  prior_names:
+   - Bian_Zhang_2026.HN51.genome.fna.gz
+  applications:
+   - blast
+   - mines
