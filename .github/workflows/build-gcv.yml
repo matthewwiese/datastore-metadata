@@ -2,15 +2,18 @@
 name: Build GCV databases
 # Plans the sources of LIS's federated GCV with populate-gcv from this repository, builds
 # each source's Redis database with gcv-docker-compose's gcvctl in a job of its own, and
-# publishes the databases as a release here, with inventory entries that point at them.
+# publishes the databases as a dated release here, with inventory entries that point at
+# them. Each source's database is also the only asset of a release with the fixed tag
+# gcv-<source>, replaced whenever the source is built, so its URL names the newest one.
 # The sources are populate-gcv's instances.yaml, less those it marks requireExisting:
 # they are served from an existing database and cannot be rebuilt from the Data Store.
 #
 # Deploying a release: in a gcv-docker-compose checkout of the same template, merge
 # gcv-sources.yaml's entries into instances.yaml (it holds only populate-gcv's sources,
 # not the deployment's others), unpack gcv-sources.tar.gz for the load scripts, then
-# `./gcvctl up <source>`; each source downloads its database from redis.url and checks
-# it against redis.sha256. `./gcvctl portal config` refreshes the viewer's sources.
+# `./gcvctl up <source>`. Each entry's redis.url is its gcv-<source> release, without a
+# sha256: gcvctl reads the digest GitHub records for it and fetches the database again
+# whenever that changes. `./gcvctl portal config` refreshes the viewer's sources.
 
 on:  # yamllint disable-line rule:truthy
   workflow_dispatch:
@@ -208,8 +211,8 @@ jobs:
       - name: Install PyYAML
         run: pip install PyYAML
 
-      # Each built source's entry gains its database's URL in this release and its
-      # digest, so gcvctl fetches and checks it on `up`. Snapshot sources keep
+      # Each built source's entry points at its database in the source's fixed release,
+      # without a digest, so gcvctl follows that release on `up`. Snapshot sources keep
       # requireExisting.
       - name: Point the sources at their databases
         id: point
@@ -218,21 +221,19 @@ jobs:
           tar -xzf gcv.tar.gz
           metadata=$(cat gcv/DATASTORE_METADATA_COMMIT)
           tag="gcv-$(date -u +%Y%m%d-%H%M%S)-${metadata:0:7}"
-          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag"
-          for rdb in *.rdb; do
-            echo "${rdb%.rdb} $(sha256sum "$rdb" | cut -d' ' -f1)"
-          done > digests.txt
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download"
           BASE="$base" python -c '
-          import os, yaml
+          import glob, os, yaml
           path = "gcv/instances.yaml"
           text = open(path).read()
           header = "".join(l for l in text.splitlines(True) if l.startswith("#"))
           document = yaml.safe_load(text)
           base = os.environ["BASE"]
-          for line in open("digests.txt"):
-              source, digest = line.split()
+          for rdb in sorted(glob.glob("*.rdb")):
+              source = rdb[: -len(".rdb")]
               redis = document["instances"][source].setdefault("redis", {})
-              redis.update(url=base + "/" + source + ".rdb", sha256=digest)
+              redis.pop("sha256", None)
+              redis["url"] = f"{base}/gcv-{source}/{rdb}"
           with open("gcv-sources.yaml", "w") as out:
               out.write(header)
               yaml.safe_dump(document, out, sort_keys=False, allow_unicode=True)'
@@ -258,6 +259,8 @@ jobs:
             echo "populate-gcv's load scripts. In a gcv-docker-compose \`$TEMPLATE\` checkout,"
             echo "merge \`gcv-sources.yaml\`'s entries into \`instances.yaml\` (it lists only"
             echo "these sources), then \`./gcvctl up <source>\` and \`./gcvctl portal config\`."
+            echo "Each entry points at the source's \`gcv-<source>\` release, which always holds"
+            echo "its newest database; this release keeps these ones."
             echo
             echo "| | |"
             echo "| --- | --- |"
@@ -277,3 +280,42 @@ jobs:
             --title "GCV databases $(date -u +%Y-%m-%d) (datastore-metadata ${metadata:0:7})" \
             --notes-file notes.md \
             --latest=false
+
+      # The fixed tag gcv-<source> holds the source's newest database at a URL that never
+      # changes. A tag has one release, so the old release and its tag are deleted, then
+      # made anew at the built commit; the URL returns 404 while the database uploads.
+      - name: Replace each source's release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.point.outputs.tag }}
+        run: |
+          cd assets
+          metadata=$(cat gcv/DATASTORE_METADATA_COMMIT)
+          autocontent=$(cat gcv/LIS_AUTOCONTENT_COMMIT)
+          repo_url="https://github.com/${GITHUB_REPOSITORY}"
+          for rdb in *.rdb; do
+            source=${rdb%.rdb}
+            fixed="gcv-$source"
+            if gh release view "$fixed" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release delete "$fixed" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$fixed" >/dev/null 2>&1; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$fixed"
+            fi
+            {
+              echo "The newest Redis database of the \`$source\` source of LIS's federated GCV,"
+              echo "replaced whenever it is built. This one is from [\`$TAG\`]($repo_url/releases/tag/$TAG),"
+              echo "whose \`gcv-sources.yaml\` and \`gcv-sources.tar.gz\` deploy it."
+              echo
+              echo "| | |"
+              echo "| --- | --- |"
+              echo "| datastore-metadata | [\`${metadata:0:7}\`]($repo_url/commit/$metadata) |"
+              echo "| lis-autocontent | [\`${autocontent:0:7}\`](https://github.com/matthewwiese/LIS-autocontent/commit/$autocontent) |"
+              echo "| $rdb | $(stat -c%s "$rdb") bytes, sha256 \`$(sha256sum "$rdb" | cut -d' ' -f1)\` |"
+            } > "$fixed.md"
+            gh release create "$fixed" "$rdb" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$metadata" \
+              --title "GCV database $source (newest: $(date -u +%Y-%m-%d), datastore-metadata ${metadata:0:7})" \
+              --notes-file "$fixed.md" \
+              --latest=false
+          done

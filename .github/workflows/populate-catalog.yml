@@ -67,6 +67,7 @@ jobs:
       # Tagged by build time and commit: seconds are included because gh release create
       # refuses an existing tag, so a re-run on the same commit needs its own.
       - name: Publish release
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -83,12 +84,45 @@ jobs:
           | built by | [run $GITHUB_RUN_ID]($repo_url/actions/runs/$GITHUB_RUN_ID) |
           | catalog.json | $(stat -c%s catalog/catalog.json) bytes, sha256 \`$(sha256sum catalog/catalog.json | cut -d' ' -f1)\` |
 
-          The newest catalog is always at $repo_url/releases/latest/download/catalog.json
+          The newest catalog is always at $repo_url/releases/download/catalog/catalog.json
           EOF
+          tag="catalog-$(date -u +%Y%m%d-%H%M%S)-$commit"
+          title="Catalog $(date -u +%Y-%m-%d) (datastore-metadata $commit)"
           # --repo is required: the working directory is not itself a checkout.
-          gh release create "catalog-$(date -u +%Y%m%d-%H%M%S)-$commit" \
+          gh release create "$tag" \
             catalog/catalog.json \
             --repo matthewwiese/datastore-metadata \
-            --title "Catalog $(date -u +%Y-%m-%d) (datastore-metadata $commit)" \
+            --title "$title" \
             --notes-file notes.md \
             --latest
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+
+      # The fixed tag catalog holds the newest catalog.json at a URL that never changes. A
+      # tag has one release, so the old release and its tag are deleted, then made anew at
+      # the built commit; the URL returns 404 for the seconds in between.
+      - name: Replace the catalog release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: matthewwiese/datastore-metadata
+          TAG: ${{ steps.publish.outputs.tag }}
+          TITLE: ${{ steps.publish.outputs.title }}
+        run: |
+          if gh release view catalog --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete catalog --repo "$REPO" --cleanup-tag --yes
+          elif gh api "repos/$REPO/git/ref/tags/catalog" >/dev/null 2>&1; then
+            gh api -X DELETE "repos/$REPO/git/refs/tags/catalog"
+          fi
+          {
+            echo "The newest catalog, replaced by each build; dated releases are kept."
+            echo "This one is [\`$TAG\`](https://github.com/$REPO/releases/tag/$TAG)."
+            echo
+            cat notes.md
+          } > fixed-notes.md
+          gh release create catalog \
+            catalog/catalog.json \
+            --repo "$REPO" \
+            --target "$GITHUB_SHA" \
+            --title "Newest: $TITLE" \
+            --notes-file fixed-notes.md \
+            --latest=false
