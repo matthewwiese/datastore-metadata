@@ -8,6 +8,15 @@ name: Build GCV databases
 # The sources are populate-gcv's instances.yaml, less those it marks requireExisting:
 # they are served from an existing database and cannot be rebuilt from the Data Store.
 #
+# A push builds only the sources whose inputs changed. populate-gcv writes each source's
+# inputs.expected beside its load script: the template, digests of the load script and
+# gcv_inputs.py, and the md5 its CHECKSUM lists for each Data Store file the load reads.
+# The load writes inputs.loaded in the same form, with the md5 of each file as served,
+# and the source's gcv-<source> release records its sha256. A push builds the sources
+# whose inputs.expected has another sha256. A load that read a file the server hadn't
+# yet replaced so records other inputs, and the next push builds that source again,
+# without failing this one.
+#
 # Deploying a release: in a gcv-docker-compose checkout of the same template, merge
 # gcv-sources.yaml's entries into instances.yaml (it holds only populate-gcv's sources,
 # not the deployment's others), unpack gcv-sources.tar.gz for the load scripts, then
@@ -16,6 +25,10 @@ name: Build GCV databases
 # whenever that changes. `./gcvctl portal config` refreshes the viewer's sources.
 
 on:  # yamllint disable-line rule:truthy
+  # A changed Data Store file changes its collection's CHECKSUM.
+  push:
+    branches: [main]
+    paths: ['**/CHECKSUM.*.md5']
   workflow_dispatch:
     inputs:
       autocontent_ref:
@@ -27,7 +40,7 @@ on:  # yamllint disable-line rule:truthy
         default: ''
         required: false
       sources:
-        description: Sources to build, space-separated; all buildable ones if empty
+        description: Sources to build, space-separated; all buildable ones if empty (built whether or not they changed)
         default: ''
         required: false
 
@@ -68,21 +81,6 @@ jobs:
       - name: Install lis-autocontent
         run: pip install ./lis-autocontent
 
-      # Offline: fails, listing every problem, if any member can't be loaded from
-      # published files.
-      - name: Plan the sources
-        env:
-          SOURCES: ${{ inputs.sources }}
-        run: |
-          args=()
-          for source in $SOURCES; do args+=(--source "$source"); done
-          lis-autocontent populate-gcv \
-            --from_github datastore-metadata \
-            --out_dir gcv \
-            --log_file populate-gcv.log \
-            "${args[@]}"
-          cat gcv/README.md >> "$GITHUB_STEP_SUMMARY"
-
       - name: Choose the template
         id: template
         env:
@@ -93,18 +91,78 @@ jobs:
           print(yaml.safe_load(open("lis-autocontent/src/lis_autocontent/gcv.yml"))["template"])')}
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
-      # A source is an entry in instances.yaml; a snapshot source is not built.
-      - name: List the sources
-        id: list
+      # Offline: fails, listing every problem, if any member can't be loaded from
+      # published files. The template is named in each inputs.expected.
+      - name: Plan the sources
+        env:
+          SOURCES: ${{ inputs.sources }}
+          TEMPLATE: ${{ steps.template.outputs.ref }}
         run: |
-          sources=$(python -c '
-          import json, yaml
+          args=()
+          for source in $SOURCES; do args+=(--source "$source"); done
+          lis-autocontent populate-gcv \
+            --from_github datastore-metadata \
+            --template "$TEMPLATE" \
+            --out_dir gcv \
+            --log_file populate-gcv.log \
+            "${args[@]}"
+          cat gcv/README.md >> "$GITHUB_STEP_SUMMARY"
+
+      # A source is an entry in instances.yaml; a snapshot source is not built. A manual
+      # run builds every source it planned; a push, those whose inputs.expected has
+      # another sha256 than the inputs.loaded their release recorded.
+      - name: Choose the sources
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'EOF'
+          import hashlib, json, os, re, subprocess, yaml
+          from pathlib import Path
+
+          def recorded(source):
+              """The sha256 of inputs.loaded its release recorded, or None without one."""
+              view = subprocess.run(
+                  ["gh", "release", "view", f"gcv-{source}", "--json", "body",
+                   "--jq", ".body", "--repo", os.environ["GITHUB_REPOSITORY"]],
+                  capture_output=True, text=True,
+              )
+              if view.returncode:
+                  if "release not found" in view.stderr:
+                      return None
+                  raise SystemExit(f"gcv-{source}: {view.stderr.strip()}")
+              found = re.search(r"Inputs fingerprint: `([0-9a-f]{64})`", view.stdout)
+              return found and found[1]
+
           entries = yaml.safe_load(open("gcv/instances.yaml"))["instances"]
-          built = [s for s, e in entries.items()
-                   if not (e.get("redis") or {}).get("requireExisting")]
-          print(json.dumps(built))')
-          echo "sources=$sources" >> "$GITHUB_OUTPUT"
-          [ "$sources" != "[]" ] || { echo "no buildable sources" >&2; exit 1; }
+          chosen, rows = [], []
+          for source, entry in entries.items():
+              if (entry.get("redis") or {}).get("requireExisting"):
+                  continue
+              expected = Path("gcv/data", source, "docker-entrypoint-initdb.d", "inputs.expected")
+              inputs = hashlib.sha256(expected.read_bytes()).hexdigest()
+              if os.environ["EVENT"] == "workflow_dispatch":
+                  state = "requested"
+              else:
+                  before = recorded(source)
+                  state = (
+                      "unchanged" if before == inputs
+                      else "changed" if before else "never built"
+                  )
+              if state != "unchanged":
+                  chosen.append(source)
+              rows.append(f"| `{source}` | `{inputs[:12]}` | {state} |")
+          if not rows:
+              raise SystemExit("no buildable sources")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"sources={json.dumps(chosen)}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("\n| Source | Inputs | Build |\n| --- | --- | --- |\n")
+              out.write("\n".join(rows) + "\n")
+              if not chosen:
+                  out.write("\nNo source changed, so nothing is built.\n")
+          EOF
 
       # A tarball keeps execute bits, which artifacts drop.
       - name: Pack the plan
@@ -120,6 +178,7 @@ jobs:
 
   load:
     needs: plan
+    if: needs.plan.outputs.sources != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -160,11 +219,15 @@ jobs:
           tar -xzf gcv.tar.gz
           cp gcv/instances.yaml template/instances.yaml
           cp -r gcv/data template/
+          # gcvctl reads .env; a template that doesn't track it has the defaults in
+          # .env.example.
+          [ -f template/.env ] || cp template/.env.example template/.env
           # The shared proxy owns this network in a deployment.
           docker network create gcv
 
       # redis_loader runs the source's load script, Redis being empty, and saves the
-      # database after each annotation; any failed load fails the job.
+      # database after each annotation; any failed load fails the job. The load writes
+      # inputs.loaded beside the script.
       - name: Load Redis
         working-directory: template
         run: ./gcvctl load "${{ matrix.source }}"
@@ -186,10 +249,24 @@ jobs:
             "${{ matrix.source }}.rdb"
           ls -l "${{ matrix.source }}.rdb"
 
+      # <source>.loaded is the record the release keeps; a load whose files differ from
+      # their CHECKSUMs still publishes, and the next push builds the source again.
+      - name: Collect what the load read
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          scripts="template/data/$SOURCE/docker-entrypoint-initdb.d"
+          cp "$scripts/inputs.loaded" "$SOURCE.loaded"
+          if ! diff "$scripts/inputs.expected" "$SOURCE.loaded"; then
+            echo "::warning::$SOURCE: files the load read differ from their CHECKSUMs; the next push builds it again"
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: rdb-${{ matrix.source }}
-          path: ${{ matrix.source }}.rdb
+          path: |
+            ${{ matrix.source }}.rdb
+            ${{ matrix.source }}.loaded
           compression-level: 0  # RDB is already compressed
 
   release:
@@ -211,8 +288,9 @@ jobs:
       - name: Install PyYAML
         run: pip install PyYAML
 
-      # Each built source's entry points at its database in the source's fixed release,
-      # without a digest, so gcvctl follows that release on `up`. Snapshot sources keep
+      # Each buildable source's entry points at its database in the source's fixed
+      # release, without a digest, so gcvctl follows that release on `up`; a source not
+      # built in this run keeps the release an earlier run made. Snapshot sources keep
       # requireExisting.
       - name: Point the sources at their databases
         id: point
@@ -223,17 +301,18 @@ jobs:
           tag="gcv-$(date -u +%Y%m%d-%H%M%S)-${metadata:0:7}"
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download"
           BASE="$base" python -c '
-          import glob, os, yaml
+          import os, yaml
           path = "gcv/instances.yaml"
           text = open(path).read()
           header = "".join(l for l in text.splitlines(True) if l.startswith("#"))
           document = yaml.safe_load(text)
           base = os.environ["BASE"]
-          for rdb in sorted(glob.glob("*.rdb")):
-              source = rdb[: -len(".rdb")]
-              redis = document["instances"][source].setdefault("redis", {})
+          for source, entry in document["instances"].items():
+              redis = entry.setdefault("redis", {})
+              if redis.get("requireExisting"):
+                  continue
               redis.pop("sha256", None)
-              redis["url"] = f"{base}/gcv-{source}/{rdb}"
+              redis["url"] = f"{base}/gcv-{source}/{source}.rdb"
           with open("gcv-sources.yaml", "w") as out:
               out.write(header)
               yaml.safe_dump(document, out, sort_keys=False, allow_unicode=True)'
@@ -311,6 +390,22 @@ jobs:
               echo "| datastore-metadata | [\`${metadata:0:7}\`]($repo_url/commit/$metadata) |"
               echo "| lis-autocontent | [\`${autocontent:0:7}\`](https://github.com/matthewwiese/LIS-autocontent/commit/$autocontent) |"
               echo "| $rdb | $(stat -c%s "$rdb") bytes, sha256 \`$(sha256sum "$rdb" | cut -d' ' -f1)\` |"
+              echo
+              expected="gcv/data/$source/docker-entrypoint-initdb.d/inputs.expected"
+              if ! cmp -s "$expected" "$source.loaded"; then
+                echo "Some files the load read differ from their CHECKSUM, so the next push builds"
+                echo "this source again."
+                echo
+              fi
+              # The plan compares this line with its own fingerprint of the source.
+              echo "Inputs fingerprint: \`$(sha256sum "$source.loaded" | cut -d' ' -f1)\`"
+              echo
+              echo "<details><summary>Inputs</summary>"
+              echo
+              echo '```'
+              cat "$source.loaded"
+              echo '```'
+              echo "</details>"
             } > "$fixed.md"
             gh release create "$fixed" "$rdb" \
               --repo "$GITHUB_REPOSITORY" \
